@@ -12,13 +12,12 @@ PART="${2:-${PART:-1}}"
 # misc vars
 PADDED_DAY="$(printf "%02d" "$DAY")"
 FILE="$YEAR/day$PADDED_DAY-P$PART.py"
-INPUT=".inputs/cache$YEAR-day$PADDED_DAY.txt"
-
+INPUT="${INPUT:-.inputs/cache$YEAR-day$PADDED_DAY.txt}"
 # setup
 mkdir -p "$(dirname "$INPUT")"
 
 # lint, get inputs, and run code
 uv tool run pylint "$FILE"
 [ -f "$INPUT" ] || curl -f --cookie session="$SESSION" "https://adventofcode.com/$YEAR/day/$DAY/input" -o "$INPUT"
-uv run "$FILE" <"$INPUT"
-
+shift 2
+uv run "$FILE" "$@" <"$INPUT"
