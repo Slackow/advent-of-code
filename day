@@ -19,5 +19,5 @@ mkdir -p "$(dirname "$INPUT")"
 # lint, get inputs, and run code
 uv tool run pylint "$FILE"
 [ -f "$INPUT" ] || curl -f --cookie session="$SESSION" "https://adventofcode.com/$YEAR/day/$DAY/input" -o "$INPUT"
-shift 2
+shift && shift || :
 uv run "$FILE" "$@" <"$INPUT"
