@@ -9,3 +9,4 @@ disable =
     consider-using-sys-exit,
     too-many-locals,
     pointless-string-statement,
+    possibly-used-before-assignment,
